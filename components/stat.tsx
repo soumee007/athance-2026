@@ -45,10 +45,10 @@ export function MedalDot({ rank }: { rank: number }) {
   )
 }
 
-export function SectionTitle({ title, description }: { title: string; description?: string }) {
+export function SectionTitle({ title, description, id }: { title: string; description?: string; id?: string }) {
   return (
     <div className="flex flex-col gap-1">
-      <h2 className="text-xl font-bold tracking-tight text-balance">{title}</h2>
+      <h2 id={id} className="text-xl font-bold tracking-tight text-balance">{title}</h2>
       {description ? <p className="text-sm leading-relaxed text-muted-foreground text-pretty">{description}</p> : null}
     </div>
   )

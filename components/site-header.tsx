@@ -6,7 +6,8 @@ const NAV = [
   { href: "/", label: "Results" },
   { href: "/analytics", label: "Analytics" },
   { href: "/athletes", label: "Athletes" },
-  { href: "/coach", label: "AI Coach" },
+  { href: "/train", label: "Train" },
+  { href: "/coach", label: "Posture Check" },
 ]
 
 export function SiteHeader() {

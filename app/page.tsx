@@ -16,27 +16,46 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-8 md:py-12">
-      <section className="flex flex-col gap-5">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider">
-          <span className="rounded bg-ink px-2 py-1 text-ink-foreground">{CHAMPIONSHIP.discipline}</span>
-          <span className="text-muted-foreground">
-            {CHAMPIONSHIP.venue} · {CHAMPIONSHIP.dates}
-          </span>
-        </div>
-        <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-balance md:text-5xl">
-          {CHAMPIONSHIP.short} 10m Air Rifle Women — every score, ranked and analysed
+      <section className="flex flex-col items-center gap-5 text-center">
+        <span className="flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-primary">
+          <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+          {CHAMPIONSHIP.discipline} · {CHAMPIONSHIP.venue} · {CHAMPIONSHIP.dates}
+        </span>
+        <h1 className="text-4xl font-bold leading-tight tracking-tight text-balance md:text-6xl">
+          {CHAMPIONSHIP.short} <span className="text-brand-gradient">Results</span>
         </h1>
         <p className="max-w-2xl leading-relaxed text-muted-foreground text-pretty">
-          {totalScores.toLocaleString("en-IN")} completed scores from {totalEntries.toLocaleString("en-IN")} entries across{" "}
-          {events.length} categories. Finals shot-by-shot, qualification series, state standings and personal analytics
-          for every shooter.
+          {totalScores.toLocaleString("en-IN")} completed 10m Air Rifle Women scores from {totalEntries.toLocaleString("en-IN")} entries
+          across {events.length} categories — finals shot by shot, qualification series, state standings, and training tools that
+          turn the numbers into your next step.
         </p>
-        <div className="flex flex-wrap gap-3">
-          <Link href="/events/nw-28" className="rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-            Open Women National results
+        <form action="/athletes" className="flex w-full max-w-3xl flex-col gap-2 text-left">
+          <label htmlFor="home-search" className="text-xs font-bold uppercase tracking-widest text-primary">
+            Find a shooter
+          </label>
+          <input
+            id="home-search"
+            name="q"
+            placeholder="Name, Shooter ID or competitor number"
+            className="h-12 rounded-lg border border-primary/40 bg-secondary px-4 text-base outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+          />
+        </form>
+        <div className="grid w-full max-w-3xl grid-cols-2 gap-2 rounded-xl border bg-card p-1.5 md:grid-cols-4">
+          <Link href="/events/nw-28" className="flex flex-col rounded-lg bg-brand-gradient px-3 py-2.5 text-primary-foreground">
+            <span className="font-heading font-bold">Results</span>
+            <span className="text-xs">{events.length} categories</span>
           </Link>
-          <Link href="/coach" className="rounded-md border bg-card px-4 py-2.5 text-sm font-semibold hover:bg-secondary">
-            Try the AI posture coach
+          <Link href="/events/nw-28?tab=analytics" className="flex flex-col rounded-lg bg-secondary px-3 py-2.5 hover:bg-secondary/70">
+            <span className="font-heading font-bold">Finals</span>
+            <span className="text-xs text-muted-foreground">{finals.length} finals</span>
+          </Link>
+          <Link href="/train" className="flex flex-col rounded-lg bg-secondary px-3 py-2.5 hover:bg-secondary/70">
+            <span className="font-heading font-bold">Train</span>
+            <span className="text-xs text-muted-foreground">Aim game · rank check</span>
+          </Link>
+          <Link href="/coach" className="flex flex-col rounded-lg bg-secondary px-3 py-2.5 hover:bg-secondary/70">
+            <span className="font-heading font-bold">Posture Check</span>
+            <span className="text-xs text-muted-foreground">Red-dot body scan</span>
           </Link>
         </div>
       </section>

@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import { PoseCoach } from "@/components/coach/pose-coach"
 
 export const metadata: Metadata = {
-  title: "AI posture & hold coach",
-  description: "On-device camera coach that measures head sway, shoulder tilt and hold stability for standing rifle shooters.",
+  title: "Posture check — red-dot body scan",
+  description: "On-device camera check that marks wrong joints with red dots: head, shoulders, hips, knees, stance and pistol arm, plus hold stability.",
 }
 
 export default function CoachPage() {
@@ -11,10 +11,12 @@ export default function CoachPage() {
     <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8">
       <header className="flex max-w-3xl flex-col gap-2">
         <span className="text-xs font-semibold uppercase tracking-wider text-primary">Dry-fire training aid</span>
-        <h1 className="text-3xl font-bold tracking-tight text-balance md:text-4xl">AI posture & hold coach</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-balance md:text-4xl">
+          Posture check <span className="text-brand-gradient">red-dot body scan</span>
+        </h1>
         <p className="leading-relaxed text-muted-foreground text-pretty">
-          Stand side-on to your camera in your shooting position. The coach tracks your head, shoulders and hips and measures
-          how still your hold is. Video never leaves your device — pose detection runs in the browser.
+          Face the camera in your shooting position. Every joint is tracked live: teal means it&apos;s in place, a pulsing red dot
+          shows exactly which part of the body is wrong and what to fix. Video never leaves your device.
         </p>
       </header>
       <PoseCoach />
